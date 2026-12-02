@@ -36,7 +36,7 @@ const personLd = {
   <meta property="og:type" content="website" />
   <meta property="og:url" content={site.url} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#2a0f24" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="./fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -85,14 +85,14 @@ const personLd = {
   @font-face { font-family: 'Figtree'; src: url('./fonts/figtree-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
   @font-face { font-family: 'Figtree'; src: url('./fonts/figtree-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
   :root {
-    --plum: #2a0f24;
-    --plum-2: #3d1834;
-    --pink: #ff2e88;
-    --pink-deep: #c80f5f;
-    --blush: #fdeef4;
+    --plum: #000000;
+    --plum-2: #1c1c1c;
+    --pink: #ff2daa;
+    --pink-deep: #d6007f;
+    --blush: #ffffff;
     --white: #ffffff;
-    --sun: #ffe14d;
-    --muted: #6e5368;
+    --sun: #ffd6ee;
+    --muted: #5e5e5e;
     --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
     --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --wrap: 1240px;
@@ -126,7 +126,7 @@ const personLd = {
   .top ul a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid currentColor; font-size: 16px; cursor: pointer; font-family: var(--body); background: transparent; color: inherit; }
-  .btn-pink { background: var(--pink); border-color: var(--pink); color: var(--white); }
+  .btn-pink { background: var(--pink); border-color: var(--pink); color: var(--plum); }
   .btn-pink:hover { background: var(--pink-deep); border-color: var(--pink-deep); color: var(--white); }
   .btn-ghost:hover { background: var(--white); color: var(--plum); border-color: var(--white); }
   .btn-plum { background: var(--plum); border-color: var(--plum); color: var(--blush); }
@@ -135,8 +135,8 @@ const personLd = {
   .band { padding: clamp(56px, 8vw, 120px) var(--gut); }
   .wrap { max-width: var(--wrap); margin: 0 auto; }
   .band-plum { background: var(--plum); color: var(--blush); }
-  .band-pink { background: var(--pink); color: var(--white); }
-  .band-white { background: var(--white); }
+  .band-pink { background: var(--pink); color: var(--plum); }
+  .band-white { background: #f4f4f4; }
 
   .page-head { padding: clamp(56px, 8vw, 110px) var(--gut) clamp(36px, 5vw, 64px); background: var(--plum); color: var(--blush); }
   .page-head h1 { color: var(--pink); }
@@ -148,7 +148,7 @@ const personLd = {
   .ph { position: relative; display: flex; align-items: flex-end; padding: 16px; background: repeating-linear-gradient(135deg, var(--plum-2) 0 14px, var(--plum) 14px 28px); color: var(--blush); font-size: 14px; border-radius: 6px; }
   .ph span { background: var(--plum); padding: 4px 10px; border-radius: 4px; }
 
-  .draft { display: inline-block; font-size: 14px; background: var(--sun); color: var(--plum); padding: 4px 10px; border-radius: 4px; font-weight: 500; }
+  .draft { display: inline-block; font-size: 14px; background: transparent; border: 1.5px dashed currentColor; color: var(--plum); padding: 4px 10px; border-radius: 4px; font-weight: 500; }
 
   .foot { background: var(--plum); color: var(--blush); padding: 56px var(--gut) 40px; }
   .foot-inner { max-width: var(--wrap); margin: 0 auto; display: grid; gap: 28px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr); }
