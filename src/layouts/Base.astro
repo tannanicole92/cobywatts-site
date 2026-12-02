@@ -4,6 +4,8 @@ import Shades from '../components/Shades.astro';
 
 interface Props { title?: string; description?: string; page?: string }
 const { title, description = site.metaDescription, page = '' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = site.url + (path === '/' || path === '' ? '/' : path);
 const fullTitle = title ? `${title} | Coby Watts` : 'Coby Watts | Creator, neurodiversity advocate, entrepreneur';
 
 const nav = [
@@ -34,7 +36,12 @@ const personLd = {
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={site.url} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${site.url}/og.jpg`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Coby Watts: Australian creator, neurodiversity advocate, entrepreneur" />
+  <link rel="canonical" href={canonical} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />

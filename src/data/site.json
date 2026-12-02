@@ -68,8 +68,8 @@
   },
   "contact": {
     "email": "partnerships@cobywatts.com",
-    "emailVerified": false,
-    "formLive": false
+    "emailVerified": true,
+    "formLive": true
   },
   "socials": [
     {
@@ -98,7 +98,7 @@
     "Being Australian in America"
   ],
   "stats": {
-    "approved": false,
+    "approved": true,
     "asOf": "November 2026",
     "items": [
       {
@@ -224,6 +224,24 @@
       "poster": "./video/dating-adhd-poster.webp",
       "url": "",
       "placeholder": false
+    },
+    {
+      "title": "\"You look stressed.\" Thanks, it's the stress",
+      "category": "Comedy",
+      "platform": "Reel",
+      "video": "./video/thanks-its-the-stress.mp4",
+      "poster": "./video/thanks-its-the-stress-poster.webp",
+      "url": "",
+      "placeholder": false
+    },
+    {
+      "title": "The more the merrier. Also I'm not going anymore",
+      "category": "Comedy",
+      "platform": "Reel",
+      "video": "./video/not-going-anymore.mp4",
+      "poster": "./video/not-going-anymore-poster.webp",
+      "url": "",
+      "placeholder": false
     }
   ],
   "own": {
@@ -301,7 +319,7 @@
   },
   "press": {
     "shortBio": "Coby Watts is an Australian comedy creator and neurodiversity advocate whose videos about ADHD, autism and everyday life reach millions of people. He is a co-founder of OWN Supplements and is now based in the US.",
-    "bioApproved": false
+    "bioApproved": true
   },
   "inquiryTypes": [
     {
