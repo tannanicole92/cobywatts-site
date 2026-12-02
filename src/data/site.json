@@ -163,6 +163,15 @@
   ],
   "clips": [
     {
+      "title": "The best things about being neurodivergent",
+      "category": "Neurodivergent life",
+      "platform": "Reel",
+      "video": "./video/best-things-nd.mp4",
+      "poster": "./video/best-things-nd-poster.webp",
+      "url": "",
+      "placeholder": false
+    },
+    {
       "title": "Most parents: there were no signs",
       "category": "Neurodivergent life",
       "platform": "Reel",
