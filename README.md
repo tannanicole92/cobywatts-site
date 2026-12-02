@@ -38,8 +38,20 @@ npm run build    # outputs the finished site to dist/
 - [ ] Add a privacy page
 - [ ] Add a social share image (`og:image`)
 
-## Deploying (later)
+## Deploying on Netlify
 
-Deploy `dist/` to Vercel, Netlify or Cloudflare Pages by connecting this repo. Build command: `npm run build`; output directory: `dist`.
+`netlify.toml` already holds the build settings (build command `npm run build`, publish folder `dist`).
 
-**Domain:** cobywatts.com is registered with Crazy Domains, and Google Workspace email runs on it. When pointing the domain at the host, **only add or change the website records (A / CNAME for `@` and `www`)**. Do not touch the MX, TXT (SPF, DKIM, verification) or other email records, or partnerships@ email will stop working. Take a screenshot of the current DNS records before changing anything.
+1. In Netlify, choose **Add new site > Import an existing project > GitHub**, and pick `cobywatts-site`.
+2. Leave the build settings as they are and deploy. You'll get a `something.netlify.app` address to check.
+3. **Forms:** under **Forms**, turn on form detection and redeploy. Then add an email notification to partnerships@cobywatts.com. Send a test, and once it arrives set `contact.formLive` to `true` in site.json.
+4. **Domain:** in **Domain management**, add `cobywatts.com`, and choose to keep DNS at Crazy Domains (don't switch nameservers to Netlify).
+
+**DNS at Crazy Domains.** Google Workspace email runs on this domain. Only add or change these two website records:
+
+| Type | Host | Value |
+|---|---|---|
+| A | @ (blank) | 75.2.60.5 |
+| CNAME | www | your-site-name.netlify.app |
+
+Delete any old A or CNAME records for `@` or `www` that point somewhere else. **Do not touch the MX, TXT (SPF, DKIM, verification) or other email records.** Take a screenshot of the DNS page before changing anything. Netlify adds the free HTTPS certificate once the records are live (it can take a few hours).

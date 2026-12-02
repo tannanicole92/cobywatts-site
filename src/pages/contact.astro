@@ -8,7 +8,8 @@ const c = site.contact;
   <PageHead title="Let's talk" lede="Tell us what you have in mind. Every inquiry is read, and we'll reply if it's a fit." />
   <section class="band">
     <div class="wrap grid-2 contact">
-      <form id="inquiry" novalidate data-live={String(c.formLive)}>
+      <form id="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="website" novalidate data-live={String(c.formLive)}>
+        <input type="hidden" name="form-name" value="inquiry" />
         <div class="field">
           <label for="type">What's this about?</label>
           <select id="type" name="type" required>
@@ -69,6 +70,19 @@ const c = site.contact;
       out.className = 'result warn';
       return;
     }
+    const btn = f.querySelector('button[type=submit]');
+    btn.textContent = 'Sending…';
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+      .then((r) => {
+        if (!r.ok) throw new Error(r.status);
+        f.reset(); out.className = 'result ok';
+        out.textContent = 'Inquiry sent. We\'ll be in touch if it\'s a fit.';
+      })
+      .catch(() => {
+        out.className = 'result warn';
+        out.textContent = 'That didn\'t send. Try again, or email the address on the right.';
+      })
+      .finally(() => { btn.textContent = 'Send inquiry'; });
   });
 }
 </script>
@@ -87,6 +101,7 @@ const c = site.contact;
   .privacy { font-size: 14px; color: var(--muted); margin: 0; }
   form .btn { justify-self: start; }
   .result { margin: 0; font-weight: 500; }
+  .result.ok { background: #000; color: #fff; padding: 10px 14px; border-radius: 6px; }
   .result.warn { background: #ffe3f3; padding: 10px 14px; border-radius: 6px; }
   .side { background: var(--plum); color: var(--blush); padding: 32px; border-radius: 10px; }
   .side h2 { color: var(--pink); }

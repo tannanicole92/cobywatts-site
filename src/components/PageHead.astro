@@ -15,6 +15,6 @@ const { title, lede, photo } = Astro.props;
 </section>
 <style>
   .ph-grid.has-photo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .ph-photo img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; width: 100%; transform: rotate(-1.5deg); border: 10px solid var(--blush); }
+  .ph-photo :global(img) { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; width: 100%; transform: rotate(-1.5deg); border: 10px solid var(--blush); }
   @media (max-width: 860px) { .ph-grid.has-photo { grid-template-columns: minmax(0, 1fr); } .ph-photo { max-width: 340px; } }
 </style>

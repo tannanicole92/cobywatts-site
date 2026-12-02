@@ -120,7 +120,7 @@ const featured = site.clips.filter((c) => !c.placeholder).concat(site.clips.filt
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .hero-photo { position: relative; justify-self: center; width: min(100%, 440px); }
   .polaroid { background: var(--white); padding: 12px 12px 48px; transform: rotate(2.5deg); border-radius: 4px; }
-  .polaroid img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; width: 100%; border-radius: 2px; }
+  .polaroid :global(img) { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; width: 100%; border-radius: 2px; }
   .sticker { position: absolute; left: -28px; bottom: -14px; max-width: 250px; margin: 0; background: var(--pink); color: var(--plum); font-weight: 700; font-size: 16px; line-height: 1.3; padding: 12px 16px; transform: rotate(-4deg); border-radius: 4px; }
 
   .reach-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -132,7 +132,7 @@ const featured = site.clips.filter((c) => !c.placeholder).concat(site.clips.filt
   .stats dd { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(52px, 6vw, 84px); line-height: 0.9; color: var(--pink-deep); }
   .stats dt { font-size: 16px; color: var(--muted); max-width: 18ch; }
 
-  .meet-photo img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; width: 100%; }
+  .meet-photo :global(img) { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; width: 100%; }
   .meet .grid-2 { align-items: center; }
 
   .clips-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -143,7 +143,7 @@ const featured = site.clips.filter((c) => !c.placeholder).concat(site.clips.filt
 
   .own { background: var(--white); }
   .own-inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-  .own-photo img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; width: 100%; }
+  .own-photo :global(img) { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; width: 100%; }
   .own-role { font-weight: 700; color: var(--pink-deep); margin-bottom: 6px; }
   .own-line { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; }
 

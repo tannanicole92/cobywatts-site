@@ -33,6 +33,6 @@ const a = site.about;
   .values li { border-top: 3px solid var(--pink); padding-top: 18px; }
   .values h3 { font-size: 40px; font-weight: 900; }
   .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .strip img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+  .strip :global(img) { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
   @media (max-width: 760px) { .values { grid-template-columns: minmax(0, 1fr); } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
