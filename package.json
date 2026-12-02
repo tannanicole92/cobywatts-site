@@ -1,0 +1,26 @@
+{
+  "name": "cobywatts-site",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tannanicole92/obywatts-site.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tannanicole92/obywatts-site/issues"
+  },
+  "homepage": "https://github.com/tannanicole92/obywatts-site#readme",
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@fontsource/big-shoulders-display": "5.3.0",
+    "@fontsource/figtree": "5.3.0"
+  }
+}

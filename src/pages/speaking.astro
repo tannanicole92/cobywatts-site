@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+const s = site.speaking;
+---
+<Base title="Speaking and advocacy" page="speaking" description="Book Coby Watts for panels, talks, podcasts and media on ADHD, autism, comedy and creator life.">
+  <PageHead title={s.headline} lede={s.intro} photo={site.photos.speaking}>
+    <a class="btn btn-pink" href="./contact.html#speaking" style="margin-top:12px">Ask about speaking</a>
+  </PageHead>
+  <section class="band">
+    <div class="wrap">
+      <h2>What he talks about</h2>
+      <ul class="list-plain topics">
+        {s.topics.map((t) => <li><h3>{t.title}</h3><p>{t.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band band-white">
+    <div class="wrap">
+      <h2>Formats</h2>
+      <ul class="list-plain formats">{s.formats.map((f) => <li>{f}</li>)}</ul>
+      <p class="note">Coby speaks from lived experience, not as a clinician. Topics can be tailored to your audience.</p>
+    </div>
+  </section>
+  <CtaBand heading="Planning an event or episode?" text="Tell us the date, audience and format, and we'll get back to you." />
+</Base>
+<style>
+  .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .topics li { border-top: 3px solid var(--plum); padding: 20px 0 8px; }
+  .formats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .formats li { background: var(--plum); color: var(--blush); border-radius: 999px; padding: 8px 18px; font-weight: 500; }
+  .note { color: var(--muted); }
+  @media (max-width: 760px) { .topics { grid-template-columns: minmax(0, 1fr); } }
+</style>

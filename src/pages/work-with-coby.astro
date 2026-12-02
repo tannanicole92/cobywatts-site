@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+const w = site.work; const st = site.stats;
+---
+<Base title="Work with Coby" page="work" description="Brand partnerships with Coby Watts: short-form video, integrations, ambassadorships and events.">
+  <PageHead title={w.headline} lede={w.intro} photo={site.photos.work}>
+    <a class="btn btn-pink" href="./contact.html#brand" style="margin-top:12px">Start a partnership inquiry</a>
+  </PageHead>
+  <section class="band band-white">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Audience snapshot</h2>
+        {st.approved ? <p class="muted">As of {st.asOf}</p> : <p class="draft">Draft figures from {st.asOf}. Confirm before launch.</p>}
+      </div>
+      <div class="snap">
+        <dl class="big">{st.items.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+        <table class="plat">
+          <caption>Followers by platform</caption>
+          <thead><tr><th scope="col">Platform</th><th scope="col">Followers</th></tr></thead>
+          <tbody>{st.platforms.map((p) => <tr><th scope="row">{p.name}</th><td>{p.followers}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted small">Platform audiences overlap, so combined totals are not unique people. Current insights are available on request.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Ways to work together</h2>
+      <ul class="list-plain formats">{w.formats.map((f) => <li><h3>{f.title}</h3><p>{f.text}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="band band-plum">
+    <div class="wrap grid-2">
+      <div>
+        <h2 class="pink">Brands that fit</h2>
+        <p class="lede">Coby works with brands his audience would actually use. If it fits his everyday life, it fits his content.</p>
+      </div>
+      <ul class="list-plain fits">{w.fits.map((f) => <li>{f}</li>)}</ul>
+    </div>
+  </section>
+  <section class="band band-white">
+    <div class="wrap kit">
+      <div>
+        <h2>Need the media kit?</h2>
+        <p>Request the latest media kit with up-to-date insights and audience data.</p>
+      </div>
+      <a class="btn btn-plum" href="./contact.html#brand">Request the media kit</a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .head-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .head-row h2 { margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 15px; margin-top: 20px; }
+  .snap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; }
+  .big div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; border-top: 3px solid var(--plum); padding-top: 14px; }
+  .big dd { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(48px, 5vw, 72px); line-height: 0.9; color: var(--pink-deep); }
+  .big dt { color: var(--muted); }
+  .plat { width: 100%; border-collapse: collapse; }
+  .plat caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  .plat th, .plat td { padding: 12px 0; border-bottom: 1px solid #e7d4de; text-align: left; }
+  .plat td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .plat thead th { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .plat thead th:last-child { text-align: right; }
+  .formats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .formats li { border-top: 3px solid var(--pink); padding-top: 16px; }
+  .pink { color: var(--pink); }
+  .fits { display: flex; flex-wrap: wrap; gap: 10px; align-content: start; }
+  .fits li { border: 2px solid var(--blush); border-radius: 999px; padding: 8px 18px; font-weight: 500; }
+  .kit { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  @media (max-width: 900px) { .snap { grid-template-columns: minmax(0, 1fr); } .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .formats, .big { grid-template-columns: minmax(0, 1fr); } }
+</style>

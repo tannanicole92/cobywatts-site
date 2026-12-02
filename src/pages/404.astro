@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Shades from '../components/Shades.astro';
+---
+<Base title="Page not found">
+  <section class="page-head lost">
+    <div class="wrap">
+      <Shades size={140} />
+      <h1>Got sidetracked</h1>
+      <p class="lede">This page wandered off. Happens to the best of us.</p>
+      <a class="btn btn-pink" href="./index.html">Back to the homepage</a>
+    </div>
+  </section>
+</Base>
+<style> .lost { min-height: 60vh; } .lost svg { margin-bottom: 24px; } </style>

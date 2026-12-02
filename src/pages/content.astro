@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Clip from '../components/Clip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+---
+<Base title="Content" page="content">
+  <PageHead title="The videos" lede="A few favourites, sorted by what they're about. The full feed lives on his socials.">
+    <ul class="list-plain socials">
+      {site.socials.map((s) => <li><a class="btn btn-ghost" href={s.url} target="_blank" rel="noopener">{s.name} {s.handle}</a></li>)}
+    </ul>
+  </PageHead>
+  <section class="band">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter clips by topic">
+        <button class="chip" aria-pressed="true" data-filter="all">Everything</button>
+        {site.contentCategories.map((c) => <button class="chip" aria-pressed="false" data-filter={c}>{c}</button>)}
+      </div>
+      <p class="empty" hidden>No clips in this topic yet.</p>
+      <div class="grid">
+        {site.clips.map((c) => <Clip clip={c} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand heading="Want Coby to make one about your brand?" />
+</Base>
+<script is:inline>
+{
+  const chips = document.querySelectorAll('.chip');
+  const clips = document.querySelectorAll('.clip');
+  const empty = document.querySelector('.empty');
+  chips.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter; let shown = 0;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    clips.forEach((el) => { const ok = f === 'all' || el.dataset.cat === f; el.hidden = !ok; if (ok) shown++; });
+    empty.hidden = shown > 0;
+  }));
+}
+</script>
+<style>
+  .socials { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .chip { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--plum); background: transparent; color: var(--plum); font: 500 16px var(--body); cursor: pointer; }
+  .chip[aria-pressed='true'] { background: var(--plum); color: var(--blush); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 980px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  .grid :global(.clip[hidden]) { display: none; }
+</style>

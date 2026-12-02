@@ -1,0 +1,173 @@
+---
+import site from '../data/site.json';
+import Shades from '../components/Shades.astro';
+
+interface Props { title?: string; description?: string; page?: string }
+const { title, description = site.metaDescription, page = '' } = Astro.props;
+const fullTitle = title ? `${title} | Coby Watts` : 'Coby Watts | Creator, neurodiversity advocate, entrepreneur';
+
+const nav = [
+  { href: './about.html', label: 'About', key: 'about' },
+  { href: './content.html', label: 'Content', key: 'content' },
+  { href: './ventures.html', label: 'Ventures', key: 'ventures' },
+  { href: './speaking.html', label: 'Speaking', key: 'speaking' },
+  { href: './press.html', label: 'Press', key: 'press' },
+];
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  description: site.metaDescription,
+  nationality: 'Australian',
+  sameAs: site.socials.map((s) => s.url),
+};
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={site.url} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#2a0f24" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="./fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="./index.html" aria-label="Coby Watts, home"><Shades size={34} />Coby Watts</a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={page === n.key ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn-pink nav-cta" href="./work-with-coby.html" aria-current={page === 'work' ? 'page' : undefined}>Work with Coby</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <p class="foot-name">Coby Watts</p>
+      <ul class="foot-social">
+        {site.socials.map((s) => (
+          <li><a href={s.url} rel="me noopener" target="_blank">{s.name} <span>{s.handle}</span></a></li>
+        ))}
+      </ul>
+      <div class="foot-meta">
+        <p>Business inquiries: <a href="./contact.html">{site.contact.email}</a></p>
+        <p>© {new Date().getFullYear()} Coby Watts. OWN Supplements is a separate company Coby co-founded.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  @font-face { font-family: 'Big Shoulders Display'; src: url('./fonts/big-shoulders-display-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Big Shoulders Display'; src: url('./fonts/big-shoulders-display-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url('./fonts/figtree-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url('./fonts/figtree-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url('./fonts/figtree-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url('./fonts/figtree-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  :root {
+    --plum: #2a0f24;
+    --plum-2: #3d1834;
+    --pink: #ff2e88;
+    --pink-deep: #c80f5f;
+    --blush: #fdeef4;
+    --white: #ffffff;
+    --sun: #ffe14d;
+    --muted: #6e5368;
+    --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wrap: 1240px;
+    --gut: max(5vw, 18px);
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--blush); color: var(--plum); font: 17px/1.6 var(--body); overflow-x: clip; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { color: var(--pink-deep); }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+  p { margin: 0 0 1em; max-width: 64ch; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 0.95; margin: 0 0 0.4em; text-wrap: balance; letter-spacing: 0.005em; }
+  h1 { font-size: clamp(56px, 9vw, 128px); }
+  h2 { font-size: clamp(40px, 5.5vw, 72px); }
+  h3 { font-size: 30px; font-weight: 700; line-height: 1.05; }
+  .lede { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; }
+
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--sun); padding: 8px 14px; z-index: 50; }
+  .skip:focus { left: 8px; }
+
+  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--gut); background: var(--plum); color: var(--blush); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 900; font-size: 28px; text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+  .logo:hover { color: var(--pink); }
+  .top nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
+  .top ul { display: flex; gap: 4px 18px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .top ul a { text-decoration: none; font-weight: 500; padding: 8px 0; display: inline-block; }
+  .top ul a:hover, .top ul a[aria-current='page'] { color: var(--pink); }
+  .top ul a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid currentColor; font-size: 16px; cursor: pointer; font-family: var(--body); background: transparent; color: inherit; }
+  .btn-pink { background: var(--pink); border-color: var(--pink); color: var(--white); }
+  .btn-pink:hover { background: var(--pink-deep); border-color: var(--pink-deep); color: var(--white); }
+  .btn-ghost:hover { background: var(--white); color: var(--plum); border-color: var(--white); }
+  .btn-plum { background: var(--plum); border-color: var(--plum); color: var(--blush); }
+  .btn-plum:hover { background: var(--plum-2); color: var(--white); }
+
+  .band { padding: clamp(56px, 8vw, 120px) var(--gut); }
+  .wrap { max-width: var(--wrap); margin: 0 auto; }
+  .band-plum { background: var(--plum); color: var(--blush); }
+  .band-pink { background: var(--pink); color: var(--white); }
+  .band-white { background: var(--white); }
+
+  .page-head { padding: clamp(56px, 8vw, 110px) var(--gut) clamp(36px, 5vw, 64px); background: var(--plum); color: var(--blush); }
+  .page-head h1 { color: var(--pink); }
+  .page-head .lede { max-width: 56ch; }
+
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .list-plain { list-style: none; margin: 0; padding: 0; }
+
+  .ph { position: relative; display: flex; align-items: flex-end; padding: 16px; background: repeating-linear-gradient(135deg, var(--plum-2) 0 14px, var(--plum) 14px 28px); color: var(--blush); font-size: 14px; border-radius: 6px; }
+  .ph span { background: var(--plum); padding: 4px 10px; border-radius: 4px; }
+
+  .draft { display: inline-block; font-size: 14px; background: var(--sun); color: var(--plum); padding: 4px 10px; border-radius: 4px; font-weight: 500; }
+
+  .foot { background: var(--plum); color: var(--blush); padding: 56px var(--gut) 40px; }
+  .foot-inner { max-width: var(--wrap); margin: 0 auto; display: grid; gap: 28px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr); }
+  .foot-name { font-family: var(--display); font-weight: 900; font-size: 56px; line-height: 0.9; color: var(--pink); margin: 0; }
+  .foot-social { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .foot-social a { text-decoration: none; font-weight: 700; }
+  .foot-social span { font-weight: 400; opacity: 0.75; }
+  .foot-meta { font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .grid-2, .foot-inner { grid-template-columns: minmax(0, 1fr); }
+    .top { flex-wrap: wrap; }
+    .top nav { width: 100%; justify-content: space-between; gap: 10px; }
+    .nav-cta { min-height: 40px; padding: 0 16px; font-size: 15px; }
+  }
+  @media (max-width: 480px) {
+    .top ul { gap: 2px 14px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>

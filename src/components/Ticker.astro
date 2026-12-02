@@ -1,0 +1,16 @@
+---
+import site from '../data/site.json';
+const items = [...site.topics, ...site.topics];
+---
+<div class="ticker" aria-label={`Topics: ${site.topics.join(', ')}`}>
+  <div class="ticker-track" aria-hidden="true">
+    {items.map((t) => <span>{t}<svg viewBox="0 0 10 10" width="12" height="12"><rect x="1" y="1" width="8" height="8" rx="1.5" fill="currentColor"/></svg></span>)}
+  </div>
+</div>
+<style>
+  .ticker { background: var(--pink); color: var(--plum); overflow: hidden; padding: 14px 0; border-block: 3px solid var(--plum); }
+  .ticker-track { display: flex; width: max-content; animation: tick 40s linear infinite; }
+  .ticker span { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font-family: var(--display); font-weight: 900; font-size: clamp(26px, 3vw, 38px); line-height: 1; white-space: nowrap; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+</style>

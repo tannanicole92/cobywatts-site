@@ -1,0 +1,319 @@
+{
+  "_readme": "All site words and links live here. Edit text, then commit. Anything marked placeholder: true shows a visible 'to come' box until real assets arrive.",
+  "name": "Coby Watts",
+  "url": "https://cobywatts.com",
+  "tagline": "Australian creator. Neurodiversity advocate. Entrepreneur.",
+  "intro": "Comedy about ADHD, autism and the everyday stuff nobody explains to you. Made in Australia, now filmed in the US.",
+  "currently": "Currently: working out why Americans put ice in everything",
+  "metaDescription": "Coby Watts is an Australian comedy creator, neurodiversity advocate and co-founder of OWN Supplements. Brand partnerships, speaking and press.",
+  "photos": {
+    "hero": {
+      "src": "pointing",
+      "alt": "Coby in pink rectangular sunglasses and a backwards cap, sitting on a tree stump and pointing at the camera"
+    },
+    "about": {
+      "src": "portrait-close",
+      "alt": "Close portrait of Coby in pink sunglasses and a red backwards cap"
+    },
+    "aboutAlt": {
+      "src": "wave-squat",
+      "alt": "Coby crouching on a stone wall, waving, in pink sunglasses and a black beanie"
+    },
+    "own": {
+      "src": "pink-cap-bench",
+      "alt": "Coby sitting on a sandstone wall in a pink cap with a laptop on his knee"
+    },
+    "speaking": {
+      "src": "red-cap-sitting",
+      "alt": "Coby sitting against a patterned wall in a black jacket and pink sunglasses"
+    },
+    "work": {
+      "src": "road",
+      "alt": "Coby standing in the middle of an empty country road, hands in pockets"
+    },
+    "press": {
+      "src": "blue-sky-wall",
+      "alt": "Coby sitting on a wall against a deep blue sky"
+    },
+    "contact": {
+      "src": "picnic-bench",
+      "alt": "Coby giving a thumbs up from a park bench"
+    },
+    "strip": [
+      {
+        "src": "scooter",
+        "alt": "Coby on a pink kids' scooter wearing visor sunglasses"
+      },
+      {
+        "src": "thumbs-up-coast",
+        "alt": "Coby giving two thumbs up on a grassy headland by the ocean"
+      },
+      {
+        "src": "clifftop",
+        "alt": "Coby standing on a clifftop path above a beach"
+      },
+      {
+        "src": "red-cap-wall",
+        "alt": "Coby sitting against a wall in a red cap and pink sunglasses"
+      }
+    ],
+    "pressPack": [
+      "pointing",
+      "portrait-close",
+      "blue-sky-wall",
+      "road",
+      "thumb-coast",
+      "red-cap-wall"
+    ]
+  },
+  "contact": {
+    "email": "partnerships@cobywatts.com",
+    "emailVerified": false,
+    "formLive": false
+  },
+  "socials": [
+    {
+      "name": "Instagram",
+      "handle": "@cobywattsmusic",
+      "url": "https://www.instagram.com/cobywattsmusic/"
+    },
+    {
+      "name": "TikTok",
+      "handle": "@cobywatts_",
+      "url": "https://www.tiktok.com/@cobywatts_/"
+    },
+    {
+      "name": "Facebook",
+      "handle": "cobywattss",
+      "url": "https://www.facebook.com/cobywattss/"
+    }
+  ],
+  "topics": [
+    "Comedy",
+    "ADHD",
+    "Autism",
+    "Real life",
+    "Fitness",
+    "Macros",
+    "Being Australian in America"
+  ],
+  "stats": {
+    "approved": false,
+    "asOf": "November 2026",
+    "items": [
+      {
+        "value": "3.6M+",
+        "label": "followers across platforms"
+      },
+      {
+        "value": "424M+",
+        "label": "views in 90 days"
+      },
+      {
+        "value": "72%",
+        "label": "of Instagram audience are women"
+      },
+      {
+        "value": "66%",
+        "label": "of Instagram audience aged 25 to 44"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Facebook",
+        "followers": "1.4M"
+      },
+      {
+        "name": "TikTok",
+        "followers": "1.4M"
+      },
+      {
+        "name": "Instagram",
+        "followers": "841K"
+      }
+    ]
+  },
+  "about": {
+    "headline": "Funny first. Honest always.",
+    "paragraphs": [
+      "Coby is an Australian creator who turns everyday life into the kind of video you send to the group chat with no caption. A lot of it comes from living with ADHD and autism: the forgotten tabs, the sensory overload, the conversations he rehearsed for three days that went completely differently.",
+      "He doesn't make content about neurodivergence so much as from it. People see themselves in his videos, laugh, and then feel a little less alone. That mix of comedy and lived experience is why his audience has grown into the millions.",
+      "Alongside the comedy he has shared his own weight-loss journey, including learning to track macros without losing his mind, and the ordinary work of getting a bit better at life.",
+      "He's now based in the US and building beyond social media: as co-founder of OWN Supplements, as a speaker on neurodiversity, and on new projects still to come."
+    ],
+    "values": [
+      {
+        "title": "Authentic",
+        "text": "If it didn't happen, it doesn't get posted."
+      },
+      {
+        "title": "Entertaining",
+        "text": "The point is the laugh. The message comes along for the ride."
+      },
+      {
+        "title": "Unfiltered",
+        "text": "Awkward moments stay in. That's usually the best bit."
+      }
+    ]
+  },
+  "contentCategories": [
+    "Comedy",
+    "Neurodivergent life",
+    "Lifestyle"
+  ],
+  "clips": [
+    {
+      "title": "Most parents: there were no signs",
+      "category": "Neurodivergent life",
+      "platform": "Reel",
+      "video": "./video/no-signs.mp4",
+      "poster": "./video/no-signs-poster.webp",
+      "url": "",
+      "placeholder": false
+    },
+    {
+      "title": "Listening to the same song for three weeks",
+      "category": "Comedy",
+      "platform": "Reel",
+      "video": "./video/song-on-repeat.mp4",
+      "poster": "./video/song-on-repeat-poster.webp",
+      "url": "",
+      "placeholder": false
+    },
+    {
+      "title": "ADHD'ers doing the leg thing",
+      "category": "Neurodivergent life",
+      "platform": "Reel",
+      "video": "./video/leg-thing.mp4",
+      "poster": "./video/leg-thing-poster.webp",
+      "url": "",
+      "placeholder": false
+    },
+    {
+      "title": "ADHD'ers getting ready",
+      "category": "Lifestyle",
+      "platform": "Reel",
+      "video": "./video/getting-ready.mp4",
+      "poster": "./video/getting-ready-poster.webp",
+      "url": "",
+      "placeholder": false
+    },
+    {
+      "title": "ADHD and vocal stimming",
+      "category": "Neurodivergent life",
+      "platform": "Reel",
+      "video": "./video/vocal-stimming.mp4",
+      "poster": "./video/vocal-stimming-poster.webp",
+      "url": "",
+      "placeholder": false
+    },
+    {
+      "title": "Positive things about dating someone with ADHD",
+      "category": "Comedy",
+      "platform": "Reel",
+      "video": "./video/dating-adhd.mp4",
+      "poster": "./video/dating-adhd-poster.webp",
+      "url": "",
+      "placeholder": false
+    }
+  ],
+  "own": {
+    "name": "OWN Supplements",
+    "role": "Co-founder",
+    "url": "https://ownsupplements.com.au/",
+    "brandLine": "Built by one of us. Made for all of us.",
+    "story": "Coby co-founded OWN because the routines that help him get through the day deserved something made by someone who actually lives it. It's a separate company with its own team and store. Here's where you'll find it.",
+    "products": [
+      "OWN Clarity",
+      "OWN Clarity+",
+      "OWN Calm"
+    ],
+    "disclosure": "Coby is a co-founder of OWN Supplements and has a financial interest in the company. Product information, ingredients and directions are on the OWN website."
+  },
+  "speaking": {
+    "headline": "Talks that are funny, then useful.",
+    "intro": "Coby speaks about life with ADHD and autism the same way he makes videos: honestly, with jokes, and without the textbook language. He's open to the formats below in the US and Australia, depending on schedule.",
+    "topics": [
+      {
+        "title": "Neurodivergent, out loud",
+        "text": "What ADHD and autism actually feel like day to day, and what helps."
+      },
+      {
+        "title": "Comedy as connection",
+        "text": "How humour makes hard topics easier to talk about, for audiences and families."
+      },
+      {
+        "title": "Building a community online",
+        "text": "Growing an audience into the millions by being exactly who you are."
+      },
+      {
+        "title": "Health without the perfection",
+        "text": "Weight loss, macros and routines from someone who forgets to eat lunch."
+      }
+    ],
+    "formats": [
+      "Panels",
+      "Keynotes and talks",
+      "Podcasts",
+      "Media interviews",
+      "Live events",
+      "Workshops"
+    ]
+  },
+  "work": {
+    "headline": "Make something people actually watch.",
+    "intro": "Coby makes personality-led content that brings together humour, lived experience and everyday life. Brands get a story his audience wants to watch, told in his voice.",
+    "formats": [
+      {
+        "title": "Short-form video",
+        "text": "Instagram Reels, TikTok and Facebook Reels."
+      },
+      {
+        "title": "Stories and integrations",
+        "text": "Natural product moments inside his everyday content."
+      },
+      {
+        "title": "Long-term partnerships",
+        "text": "Ongoing ambassadorships and campaign series."
+      },
+      {
+        "title": "Speaking and events",
+        "text": "Panels, talks and appearances on neurodiversity and creator life."
+      }
+    ],
+    "fits": [
+      "Wellness and fitness",
+      "Neurodiversity and accessibility",
+      "Lifestyle and home",
+      "Food and nutrition apps",
+      "Travel",
+      "Tech and productivity"
+    ]
+  },
+  "press": {
+    "shortBio": "Coby Watts is an Australian comedy creator and neurodiversity advocate whose videos about ADHD, autism and everyday life reach millions of people. He is a co-founder of OWN Supplements and is now based in the US.",
+    "bioApproved": false
+  },
+  "inquiryTypes": [
+    {
+      "id": "brand",
+      "label": "Brand partnership"
+    },
+    {
+      "id": "speaking",
+      "label": "Speaking or event"
+    },
+    {
+      "id": "press",
+      "label": "Press or media"
+    },
+    {
+      "id": "podcast",
+      "label": "Podcast guest"
+    },
+    {
+      "id": "other",
+      "label": "Something else"
+    }
+  ]
+}

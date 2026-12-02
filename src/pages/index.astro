@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Ticker from '../components/Ticker.astro';
+import Clip from '../components/Clip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+
+const p = site.photos;
+const featured = site.clips.filter((c) => !c.placeholder).concat(site.clips.filter((c) => c.placeholder)).slice(0, 4);
+---
+<Base page="home">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="name"><span>Coby</span><span>Watts</span></h1>
+        <p class="hero-tag">{site.tagline}</p>
+        <p class="hero-intro">{site.intro}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-pink" href="./work-with-coby.html">Work with Coby</a>
+          <a class="btn btn-ghost" href="./content.html">Watch his content</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="polaroid">
+          <Photo src={p.hero.src} alt={p.hero.alt} eager sizes="(max-width: 860px) 90vw, 40vw" />
+        </div>
+        <p class="sticker">{site.currently}</p>
+      </div>
+    </div>
+  </section>
+
+  <Ticker />
+
+  <section class="band band-white reach">
+    <div class="wrap">
+      <div class="reach-head">
+        <h2>People watch. A lot of people.</h2>
+        {site.stats.approved
+          ? <p class="reach-date">Figures as of {site.stats.asOf}</p>
+          : <p class="draft">Draft figures from {site.stats.asOf}. Confirm before launch.</p>}
+      </div>
+      <dl class="stats">
+        {site.stats.items.map((s) => (
+          <div><dt>{s.label}</dt><dd>{s.value}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band meet">
+    <div class="wrap grid-2">
+      <div class="meet-photo">
+        <Photo src={p.aboutAlt.src} alt={p.aboutAlt.alt} />
+      </div>
+      <div>
+        <h2>{site.about.headline}</h2>
+        <p class="lede">{site.about.paragraphs[0]}</p>
+        <p>{site.about.paragraphs[1]}</p>
+        <a class="btn btn-plum" href="./about.html">Read his story</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-plum clips-band">
+    <div class="wrap">
+      <div class="clips-head">
+        <h2>The kind of thing he posts</h2>
+        <a class="btn btn-ghost" href="./content.html">See more clips</a>
+      </div>
+      <div class="clips">
+        {featured.map((c) => <Clip clip={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band own">
+    <div class="wrap own-inner">
+      <div class="own-photo">
+        <Photo src={p.own.src} alt={p.own.alt} sizes="(max-width: 860px) 100vw, 35vw" />
+      </div>
+      <div class="own-text">
+        <p class="own-role">{site.own.role}</p>
+        <h2>{site.own.name}</h2>
+        <p class="own-line">{site.own.brandLine}</p>
+        <p>{site.own.story}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-pink" href={site.own.url} target="_blank" rel="noopener">Visit OWN Supplements</a>
+          <a class="btn btn-plum" href="./ventures.html">More about OWN</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white split">
+    <div class="wrap grid-2">
+      <a class="split-card" href="./speaking.html">
+        <h3>Speaking and advocacy</h3>
+        <p>Panels, talks and podcasts on ADHD, autism and creator life.</p>
+        <span class="split-link">See speaking topics</span>
+      </a>
+      <a class="split-card" href="./press.html">
+        <h3>Press and media</h3>
+        <p>Approved bio, photos and a direct line for interviews.</p>
+        <span class="split-link">Open the press page</span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { background: var(--plum); color: var(--blush); padding: clamp(36px, 6vw, 80px) var(--gut) clamp(56px, 7vw, 96px); overflow: hidden; }
+  .hero-inner { max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .name { display: grid; font-size: clamp(96px, 17vw, 250px); line-height: 0.82; color: var(--pink); margin: 0 0 28px; letter-spacing: -0.01em; text-transform: uppercase; }
+  .name span:last-child { padding-left: 0.32em; color: var(--blush); }
+  .hero-tag { font-size: clamp(20px, 2vw, 26px); font-weight: 700; margin-bottom: 10px; }
+  .hero-intro { font-size: 18px; max-width: 46ch; opacity: 0.9; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero-photo { position: relative; justify-self: center; width: min(100%, 440px); }
+  .polaroid { background: var(--blush); padding: 12px 12px 48px; transform: rotate(2.5deg); border-radius: 4px; }
+  .polaroid img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; width: 100%; border-radius: 2px; }
+  .sticker { position: absolute; left: -28px; bottom: -14px; max-width: 250px; margin: 0; background: var(--sun); color: var(--plum); font-weight: 700; font-size: 16px; line-height: 1.3; padding: 12px 16px; transform: rotate(-4deg); border-radius: 4px; }
+
+  .reach-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .reach-head h2 { margin: 0; }
+  .reach-date { color: var(--muted); margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 3px solid var(--plum); }
+  .stats div { padding: 20px 20px 4px 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+  .stats div + div { padding-left: 20px; border-left: 1px solid #e7d4de; }
+  .stats dd { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(52px, 6vw, 84px); line-height: 0.9; color: var(--pink-deep); }
+  .stats dt { font-size: 16px; color: var(--muted); max-width: 18ch; }
+
+  .meet-photo img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; width: 100%; }
+  .meet .grid-2 { align-items: center; }
+
+  .clips-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .clips-head h2 { color: var(--pink); margin: 0; }
+  .clips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .clips-band :global(.clip-cat) { color: var(--pink); }
+  .clips-band :global(.muted) { color: #c9adbf; }
+
+  .own { background: var(--blush); }
+  .own-inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .own-photo img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; width: 100%; }
+  .own-role { font-weight: 700; color: var(--pink-deep); margin-bottom: 6px; }
+  .own-line { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; }
+
+  .split-card { display: block; text-decoration: none; padding: 32px; border: 2px solid var(--plum); border-radius: 10px; background: var(--white); }
+  .split-card:hover { background: var(--plum); color: var(--blush); }
+  .split-card:hover .split-link { color: var(--pink); }
+  .split-card p { margin-bottom: 16px; }
+  .split-link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: var(--pink-deep); }
+
+  @media (max-width: 1000px) {
+    .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 860px) {
+    .hero-inner, .own-inner { grid-template-columns: minmax(0, 1fr); }
+    .hero-photo { width: min(86%, 380px); margin-top: 12px; }
+    .sticker { left: -12px; }
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: minmax(0, 1fr); }
+    .stats div + div { padding-left: 0; border-left: 0; border-top: 1px solid #e7d4de; }
+  }
+</style>

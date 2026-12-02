@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+const pr = site.press;
+const alts = Object.fromEntries([...Object.values(site.photos).filter((v) => v && v.src).map((v) => [v.src, v.alt]), ...site.photos.strip.map((v) => [v.src, v.alt])]);
+---
+<Base title="Press and media" page="press" description="Press resources for Coby Watts: short bio, approved photos and media contact.">
+  <PageHead title="Press and media" lede="Writing about Coby or booking him for an interview? Start here." photo={site.photos.press} />
+  <section class="band">
+    <div class="wrap grid-2">
+      <div>
+        <h2>Short bio</h2>
+        {!pr.bioApproved && <p class="draft">Draft bio. Awaiting Coby's approval.</p>}
+        <blockquote class="bio" id="bio">{pr.shortBio}</blockquote>
+        <button class="btn btn-plum" type="button" id="copy-bio">Copy bio</button>
+        <p class="copied" role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <h2>Quick facts</h2>
+        <dl class="facts">
+          <div><dt>Name</dt><dd>Coby Watts</dd></div>
+          <div><dt>From</dt><dd>Australia, now based in the US</dd></div>
+          <div><dt>Known for</dt><dd>Comedy about ADHD, autism and everyday life</dd></div>
+          <div><dt>Business</dt><dd>Co-founder, OWN Supplements</dd></div>
+          <div><dt>Socials</dt><dd>{site.socials.map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="band band-white">
+    <div class="wrap">
+      <h2>Photos</h2>
+      <p>Click a photo to open the full-size file. Please credit "Coby Watts" and don't crop out his face or alter the image.</p>
+      <ul class="list-plain pack">
+        {site.photos.pressPack.map((src) => (
+          <li><a href={`./images/${src}.webp`} target="_blank" rel="noopener"><Photo src={src} alt={alts[src] || 'Photo of Coby Watts'} sizes="(max-width: 700px) 50vw, 16vw" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="band band-pink">
+    <div class="wrap kit">
+      <div>
+        <h2 style="color:var(--plum)">Media inquiries</h2>
+        <p class="lede">Interviews, features and podcast appearances.</p>
+      </div>
+      <a class="btn btn-plum" href="./contact.html#press">Contact for press</a>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+{
+  const b = document.getElementById('copy-bio');
+  const out = document.querySelector('.copied');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('bio').textContent.trim()); out.textContent = 'Bio copied'; }
+    catch (e) { out.textContent = 'Copy didn\'t work here. Select the text and copy it instead.'; }
+  });
+}
+</script>
+<style>
+  .bio { margin: 0 0 20px; font-size: 20px; line-height: 1.5; border-left: 4px solid var(--pink); padding: 4px 0 4px 20px; }
+  .copied { font-size: 15px; color: var(--muted); min-height: 1.5em; margin-top: 8px; }
+  .facts { margin: 0; }
+  .facts div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #e7d4de; }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: 0; }
+  .pack { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .pack img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; width: 100%; }
+  .pack a:hover img { outline: 3px solid var(--pink); }
+  .kit { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  @media (max-width: 760px) { .pack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
